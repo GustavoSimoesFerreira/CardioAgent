@@ -106,7 +106,9 @@ def _from_fhir(base_url: str, limit: int) -> list[Patient]:
                       params={"subject": f"Patient/{pid}", "_count": 50}).get("entry", []):
             _apply_medication(patient, e.get("resource", {}))
         patients.append(patient)
-    return patients
+    # Keep only cardiology-relevant patients; if none qualify, return empty so
+    # load_cohort() falls through to the hosted / bundled cohort.
+    return [p for p in patients if p.conditions]
 
 
 # --- FHIR Bundle parsing (shared by hosted datasets) -------------------------
