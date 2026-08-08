@@ -4,3 +4,6 @@ __pycache__/
 .env
 .streamlit/secrets.toml
 .DS_Store
+
+# Generated cohort — published as a GitHub release asset, not committed
+data/cohort_fhir.json

@@ -44,7 +44,7 @@ def load_settings() -> Settings:
         openrouter_api_key=_get("OPENROUTER_API_KEY", ""),
         router_model=_get("ROUTER_MODEL", "openai/gpt-oss-20b:free"),
         reasoning_model=_get("REASONING_MODEL", "openai/gpt-oss-120b:free"),
-        embedding_model=_get("EMBEDDING_MODEL", "text-embedding-3-small"),
+        embedding_model=_get("EMBEDDING_MODEL", "nvidia/nemotron-3-embed-1b:free"),
         fhir_base_url=_get("FHIR_BASE_URL", "https://hapi.fhir.org/baseR4"),
         hosted_dataset_url=_get("HOSTED_DATASET_URL", ""),
         max_patients=int(_get("MAX_PATIENTS", "25")),
