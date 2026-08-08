@@ -53,7 +53,7 @@ A lightweight router model dispatches work; a stronger model handles reasoning. 
 Data is fetched over HTTP — nothing is generated locally. The ingestion layer supports two synthetic FHIR sources and falls back automatically if the live one is unavailable:
 
 - **Live FHIR API (primary):** a public [HAPI FHIR test server](https://hapi.fhir.org/baseR4) or [mock.health](https://mock.health) — both host Synthea-generated synthetic patients queryable via standard FHIR REST calls. This demonstrates real FHIR interoperability. Note that public HAPI is a shared, non-production server that is periodically purged and rate-limited, so results are not guaranteed to be stable or cardiology-rich.
-- **Hosted dataset (fallback / reproducibility):** a fixed, pre-generated Synthea cardiology cohort published as a GitHub release asset and fetched over HTTP. This guarantees a reproducible run regardless of the live server's state.
+- **Hosted dataset (fallback / reproducibility):** a fixed, seeded synthetic cardiology cohort of 100 patients, generated as a FHIR R4 Bundle by `tools/generate_cohort.py`, published as a GitHub release asset and fetched over HTTP. Deterministic (same seed → same cohort), so it guarantees a reproducible run regardless of the live server's state.
 
 **Focus cohort:** cardiovascular conditions — heart failure, coronary artery disease, hypertension, atrial fibrillation, and myocardial infarction — plus common comorbidities (diabetes, dyslipidemia).
 
@@ -65,7 +65,7 @@ Data is fetched over HTTP — nothing is generated locally. The ingestion layer 
 
 | Layer | Tool | Where it runs |
 |---|---|---|
-| Synthetic data | Public FHIR API (HAPI / mock.health) or hosted Synthea dataset | Fetched over HTTP |
+| Synthetic data | Public FHIR API (HAPI / mock.health) or generated FHIR Bundle cohort | Fetched over HTTP |
 | Agent orchestration | LangGraph *(or CrewAI)* | Streamlit Cloud runtime |
 | LLM access | OpenRouter (free-tier models) | Hosted API |
 | Embeddings / semantic search | OpenRouter `/embeddings` + in-memory cosine similarity | Hosted API |
@@ -91,14 +91,16 @@ Nothing on this list requires a local install. Streamlit Community Cloud install
 
 ```
 cardio-agent/
-├── ingestion/        # FHIR API client + hosted-dataset fallback
+├── ingestion/        # FHIR API client (live + hosted Bundle + bundled fallback)
 ├── agents/           # Summarizer, risk, and RAG agents + prompts
 ├── rag/              # Guideline excerpts + OpenRouter embeddings + cosine search
-├── pipeline/         # Orchestration (LangGraph graph)
+├── pipeline/         # Orchestration over the cohort
 ├── evaluation/       # Metrics, prompt versioning, run logs
 ├── dashboard/        # Streamlit app (entry point for Streamlit Cloud)
+├── tools/            # generate_cohort.py — builds the fixed FHIR Bundle cohort
 ├── data/
 │   ├── guidelines/   # Public cardiology guideline excerpts
+│   ├── sample_cohort.json  # 8-patient bundled fallback (committed)
 │   └── results.json  # Pre-computed pipeline output (committed for instant load)
 ├── requirements.txt
 └── README.md
@@ -126,12 +128,21 @@ In the app's **Settings → Secrets** on Streamlit Cloud, add your configuration
 OPENROUTER_API_KEY = "your_key_here"
 ROUTER_MODEL = "openai/gpt-oss-20b:free"
 REASONING_MODEL = "openai/gpt-oss-120b:free"
-EMBEDDING_MODEL = "text-embedding-3-small"
+EMBEDDING_MODEL = "nvidia/nemotron-3-embed-1b:free"
 FHIR_BASE_URL = "https://hapi.fhir.org/baseR4"
-HOSTED_DATASET_URL = "https://.../cardio_cohort.json"   # fallback source
+HOSTED_DATASET_URL = "https://github.com/<user>/cardio-agent/releases/download/v1/cohort_fhir.json"
 ```
 
 > **Note:** OpenRouter's free model lineup rotates and IDs can be delisted without notice. Keep a paid-tier fallback configured, or use OpenRouter's `openrouter/free` auto-router, so the pipeline keeps working if a specific `:free` model disappears.
+
+### Optional: generate the hosted fallback cohort
+The hosted dataset is optional — without it, the app falls back to the 8-patient sample committed in `data/`. To create the full 100-patient cohort, run the generator once (standard-library only, no install beyond the repo):
+
+```bash
+python -m tools.generate_cohort --patients 100 --seed 42 --out data/cohort_fhir.json
+```
+
+Then upload `data/cohort_fhir.json` as a **GitHub release asset** and set `HOSTED_DATASET_URL` to its direct download URL. The file is git-ignored on purpose: it lives on the release, not in the repo.
 
 ### 4. Use the app
 The dashboard loads instantly from the committed `data/results.json`. A **Refresh cohort** button re-runs the live pipeline — fetching patients from the FHIR API and calling OpenRouter — while respecting free-tier rate limits by processing a modest batch and caching results.
