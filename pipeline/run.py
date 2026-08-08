@@ -31,9 +31,11 @@ def run(prefer_live: bool = True, write: bool = True) -> dict:
     results: list[PatientResult] = []
     for patient in patients:
         flags = risk_rules.evaluate(patient)
-        # Ground each flag in a guideline excerpt.
+        # Ground each flag in a guideline excerpt. Query by flag NAME only (a
+        # small fixed set) — not the patient-specific detail — so the retriever's
+        # per-text embedding cache actually hits across the cohort.
         for flag in flags:
-            match = retriever.best_match(f"{flag.name} {flag.detail}")
+            match = retriever.best_match(flag.name)
             if match:
                 flag.guideline = match.id
         flags = agents.explain_flags(patient, flags, client)
