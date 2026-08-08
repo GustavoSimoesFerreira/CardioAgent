@@ -1,0 +1,82 @@
+[
+  {
+    "id": "syn-001",
+    "age": 78,
+    "sex": "female",
+    "conditions": ["atrial fibrillation", "hypertension", "type 2 diabetes"],
+    "medications": ["metformin", "lisinopril"],
+    "ldl_mg_dl": 118,
+    "sbp_mm_hg": 152,
+    "dbp_mm_hg": 88
+  },
+  {
+    "id": "syn-002",
+    "age": 64,
+    "sex": "male",
+    "conditions": ["coronary artery disease", "hypertension"],
+    "medications": ["atorvastatin", "aspirin", "clopidogrel"],
+    "ldl_mg_dl": 96,
+    "sbp_mm_hg": 134,
+    "dbp_mm_hg": 82
+  },
+  {
+    "id": "syn-003",
+    "age": 71,
+    "sex": "male",
+    "conditions": ["atrial fibrillation", "myocardial infarction"],
+    "medications": ["warfarin", "aspirin", "atorvastatin"],
+    "ldl_mg_dl": 82,
+    "sbp_mm_hg": 128,
+    "dbp_mm_hg": 76
+  },
+  {
+    "id": "syn-004",
+    "age": 55,
+    "sex": "female",
+    "conditions": ["hypertension"],
+    "medications": ["amlodipine"],
+    "ldl_mg_dl": 145,
+    "sbp_mm_hg": 148,
+    "dbp_mm_hg": 94
+  },
+  {
+    "id": "syn-005",
+    "age": 69,
+    "sex": "male",
+    "conditions": ["heart failure", "type 2 diabetes", "hypertension"],
+    "medications": ["furosemide", "carvedilol", "metformin"],
+    "ldl_mg_dl": 101,
+    "sbp_mm_hg": 138,
+    "dbp_mm_hg": 85
+  },
+  {
+    "id": "syn-006",
+    "age": 47,
+    "sex": "female",
+    "conditions": [],
+    "medications": [],
+    "ldl_mg_dl": 88,
+    "sbp_mm_hg": 118,
+    "dbp_mm_hg": 72
+  },
+  {
+    "id": "syn-007",
+    "age": 82,
+    "sex": "female",
+    "conditions": ["atrial fibrillation", "heart failure", "coronary artery disease"],
+    "medications": ["apixaban", "bisoprolol"],
+    "ldl_mg_dl": 74,
+    "sbp_mm_hg": 142,
+    "dbp_mm_hg": 80
+  },
+  {
+    "id": "syn-008",
+    "age": 60,
+    "sex": "male",
+    "conditions": ["type 2 diabetes", "peripheral artery disease"],
+    "medications": ["metformin", "atorvastatin"],
+    "ldl_mg_dl": 133,
+    "sbp_mm_hg": 136,
+    "dbp_mm_hg": 84
+  }
+]

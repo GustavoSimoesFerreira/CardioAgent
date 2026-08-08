@@ -1,0 +1,273 @@
+{
+  "generated_at": "2026-08-08T01:04:38.613558+00:00",
+  "prompt_version": "v1",
+  "source": "bundled sample cohort",
+  "mode": "offline-deterministic",
+  "reasoning_model": null,
+  "patient_count": 8,
+  "results": [
+    {
+      "patient": {
+        "id": "syn-001",
+        "age": 78,
+        "sex": "female",
+        "conditions": [
+          "atrial fibrillation",
+          "hypertension",
+          "type 2 diabetes"
+        ],
+        "medications": [
+          "metformin",
+          "lisinopril"
+        ],
+        "ldl_mg_dl": 118,
+        "sbp_mm_hg": 152,
+        "dbp_mm_hg": 88
+      },
+      "summary": "78-year-old female with atrial fibrillation, hypertension, type 2 diabetes. Key results: LDL 118 mg/dL; BP 152/88 mm Hg. Current medications: metformin, lisinopril.",
+      "flags": [
+        {
+          "name": "Elevated stroke risk (CHA2DS2-VASc)",
+          "severity": "high",
+          "detail": "CHA2DS2-VASc = 5 in a patient with atrial fibrillation; anticoagulation is typically considered.",
+          "score": 5.0,
+          "guideline": "afib-anticoag"
+        },
+        {
+          "name": "LDL above target",
+          "severity": "warning",
+          "detail": "LDL 118 mg/dL exceeds the 70 mg/dL target for this risk category.",
+          "score": 118,
+          "guideline": "ldl-targets"
+        },
+        {
+          "name": "Uncontrolled blood pressure",
+          "severity": "warning",
+          "detail": "BP 152/88 mm Hg is above the 140/90 threshold.",
+          "score": null,
+          "guideline": "bp-control"
+        }
+      ]
+    },
+    {
+      "patient": {
+        "id": "syn-002",
+        "age": 64,
+        "sex": "male",
+        "conditions": [
+          "coronary artery disease",
+          "hypertension"
+        ],
+        "medications": [
+          "atorvastatin",
+          "aspirin",
+          "clopidogrel"
+        ],
+        "ldl_mg_dl": 96,
+        "sbp_mm_hg": 134,
+        "dbp_mm_hg": 82
+      },
+      "summary": "64-year-old male with coronary artery disease, hypertension. Key results: LDL 96 mg/dL; BP 134/82 mm Hg. Current medications: atorvastatin, aspirin, clopidogrel.",
+      "flags": [
+        {
+          "name": "LDL above target",
+          "severity": "warning",
+          "detail": "LDL 96 mg/dL exceeds the 70 mg/dL target for this risk category.",
+          "score": 96,
+          "guideline": "ldl-targets"
+        }
+      ]
+    },
+    {
+      "patient": {
+        "id": "syn-003",
+        "age": 71,
+        "sex": "male",
+        "conditions": [
+          "atrial fibrillation",
+          "myocardial infarction"
+        ],
+        "medications": [
+          "warfarin",
+          "aspirin",
+          "atorvastatin"
+        ],
+        "ldl_mg_dl": 82,
+        "sbp_mm_hg": 128,
+        "dbp_mm_hg": 76
+      },
+      "summary": "71-year-old male with atrial fibrillation, myocardial infarction. Key results: LDL 82 mg/dL; BP 128/76 mm Hg. Current medications: warfarin, aspirin, atorvastatin.",
+      "flags": [
+        {
+          "name": "Elevated stroke risk (CHA2DS2-VASc)",
+          "severity": "high",
+          "detail": "CHA2DS2-VASc = 2 in a patient with atrial fibrillation; anticoagulation is typically considered.",
+          "score": 2.0,
+          "guideline": "afib-anticoag"
+        },
+        {
+          "name": "LDL above target",
+          "severity": "warning",
+          "detail": "LDL 82 mg/dL exceeds the 70 mg/dL target for this risk category.",
+          "score": 82,
+          "guideline": "ldl-targets"
+        },
+        {
+          "name": "Bleeding risk: anticoagulant + antiplatelet",
+          "severity": "high",
+          "detail": "Concurrent anticoagulant and antiplatelet therapy raises bleeding risk and warrants review.",
+          "score": null,
+          "guideline": "bleeding-risk"
+        }
+      ]
+    },
+    {
+      "patient": {
+        "id": "syn-004",
+        "age": 55,
+        "sex": "female",
+        "conditions": [
+          "hypertension"
+        ],
+        "medications": [
+          "amlodipine"
+        ],
+        "ldl_mg_dl": 145,
+        "sbp_mm_hg": 148,
+        "dbp_mm_hg": 94
+      },
+      "summary": "55-year-old female with hypertension. Key results: LDL 145 mg/dL; BP 148/94 mm Hg. Current medications: amlodipine.",
+      "flags": [
+        {
+          "name": "LDL above target",
+          "severity": "warning",
+          "detail": "LDL 145 mg/dL exceeds the 100 mg/dL target for this risk category.",
+          "score": 145,
+          "guideline": "ldl-targets"
+        },
+        {
+          "name": "Uncontrolled blood pressure",
+          "severity": "warning",
+          "detail": "BP 148/94 mm Hg is above the 140/90 threshold.",
+          "score": null,
+          "guideline": "bp-control"
+        }
+      ]
+    },
+    {
+      "patient": {
+        "id": "syn-005",
+        "age": 69,
+        "sex": "male",
+        "conditions": [
+          "heart failure",
+          "type 2 diabetes",
+          "hypertension"
+        ],
+        "medications": [
+          "furosemide",
+          "carvedilol",
+          "metformin"
+        ],
+        "ldl_mg_dl": 101,
+        "sbp_mm_hg": 138,
+        "dbp_mm_hg": 85
+      },
+      "summary": "69-year-old male with heart failure, type 2 diabetes, hypertension. Key results: LDL 101 mg/dL; BP 138/85 mm Hg. Current medications: furosemide, carvedilol, metformin.",
+      "flags": [
+        {
+          "name": "LDL above target",
+          "severity": "warning",
+          "detail": "LDL 101 mg/dL exceeds the 70 mg/dL target for this risk category.",
+          "score": 101,
+          "guideline": "ldl-targets"
+        }
+      ]
+    },
+    {
+      "patient": {
+        "id": "syn-006",
+        "age": 47,
+        "sex": "female",
+        "conditions": [],
+        "medications": [],
+        "ldl_mg_dl": 88,
+        "sbp_mm_hg": 118,
+        "dbp_mm_hg": 72
+      },
+      "summary": "47-year-old female with no recorded cardiovascular conditions. Key results: LDL 88 mg/dL; BP 118/72 mm Hg. Current medications: no recorded cardiac medications.",
+      "flags": []
+    },
+    {
+      "patient": {
+        "id": "syn-007",
+        "age": 82,
+        "sex": "female",
+        "conditions": [
+          "atrial fibrillation",
+          "heart failure",
+          "coronary artery disease"
+        ],
+        "medications": [
+          "apixaban",
+          "bisoprolol"
+        ],
+        "ldl_mg_dl": 74,
+        "sbp_mm_hg": 142,
+        "dbp_mm_hg": 80
+      },
+      "summary": "82-year-old female with atrial fibrillation, heart failure, coronary artery disease. Key results: LDL 74 mg/dL; BP 142/80 mm Hg. Current medications: apixaban, bisoprolol.",
+      "flags": [
+        {
+          "name": "Elevated stroke risk (CHA2DS2-VASc)",
+          "severity": "high",
+          "detail": "CHA2DS2-VASc = 5 in a patient with atrial fibrillation; anticoagulation is typically considered.",
+          "score": 5.0,
+          "guideline": "afib-anticoag"
+        },
+        {
+          "name": "LDL above target",
+          "severity": "warning",
+          "detail": "LDL 74 mg/dL exceeds the 70 mg/dL target for this risk category.",
+          "score": 74,
+          "guideline": "ldl-targets"
+        },
+        {
+          "name": "Uncontrolled blood pressure",
+          "severity": "warning",
+          "detail": "BP 142/80 mm Hg is above the 140/90 threshold.",
+          "score": null,
+          "guideline": "bp-control"
+        }
+      ]
+    },
+    {
+      "patient": {
+        "id": "syn-008",
+        "age": 60,
+        "sex": "male",
+        "conditions": [
+          "type 2 diabetes",
+          "peripheral artery disease"
+        ],
+        "medications": [
+          "metformin",
+          "atorvastatin"
+        ],
+        "ldl_mg_dl": 133,
+        "sbp_mm_hg": 136,
+        "dbp_mm_hg": 84
+      },
+      "summary": "60-year-old male with type 2 diabetes, peripheral artery disease. Key results: LDL 133 mg/dL; BP 136/84 mm Hg. Current medications: metformin, atorvastatin.",
+      "flags": [
+        {
+          "name": "LDL above target",
+          "severity": "warning",
+          "detail": "LDL 133 mg/dL exceeds the 70 mg/dL target for this risk category.",
+          "score": 133,
+          "guideline": "ldl-targets"
+        }
+      ]
+    }
+  ]
+}
